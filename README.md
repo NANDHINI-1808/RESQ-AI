@@ -44,3 +44,8 @@ Anyone can create an operator account in the UI; set `ALLOW_REGISTRATION=0` to c
 
 ## Admin access
 Put `ADMIN_USER=` and `ADMIN_PASSWORD=` (10+ characters) in `frontend/.env.local` and restart `npm run api`. If no admin exists, that account is created, or has its password reset and becomes admin. Then add users in Team and users.
+
+## Demo mode
+There is no sign-in screen. Without a valid backend session the app opens in demo mode: sample data stays in this browser and replies come from the rule engine. Backend login APIs and role checks are unchanged, so backend data and admin pages are not reachable from this interface unless a session already exists.
+
+Netlify: base `frontend`, command `npm run build && node netlify-redirects.mjs`, publish `dist` (set by `netlify.toml`). Leave `BACKEND_URL` unset for a demo-only site.
