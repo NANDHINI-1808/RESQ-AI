@@ -1,0 +1,18 @@
+# Render blueprint. A persistent disk needs a paid plan.
+services:
+  - type: web
+    name: resq-ai-api
+    runtime: node
+    plan: starter
+    rootDir: frontend
+    buildCommand: npm ci --include=dev
+    startCommand: npm run api
+    healthCheckPath: /health
+    disk: { name: data, mountPath: /var/data, sizeGB: 1 }
+    envVars:
+      - { key: NODE_VERSION, value: "22" }
+      - { key: HOST, value: 0.0.0.0 }
+      - { key: SECURE_COOKIE, value: "1" }
+      - { key: DB_FILE, value: /var/data/resq.db }
+      - { key: ADMIN_USER, sync: false }
+      - { key: ADMIN_PASSWORD, sync: false }
